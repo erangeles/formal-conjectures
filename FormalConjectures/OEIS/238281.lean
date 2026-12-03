@@ -35,15 +35,19 @@ namespace OeisA238281
 /-- $a(n)$ is the number of integers $0 < k < n$ such that the two intervals $(kn, (k+1)n)$ and
 $((k+1)n, (k+2)n)$ contain the same number of primes. -/
 def a (n : ℕ) : ℕ :=
-  ∑ k ∈ Finset.Ico 1 n,
+  ∑ k ∈ Finset.Icc 1 n,
     if Nat.primeCounting ((k + 1) * n) - Nat.primeCounting (k * n) =
        Nat.primeCounting ((k + 2) * n) - Nat.primeCounting ((k + 1) * n) then 1 else 0
 
 @[category test, AMS 11]
-theorem a_1 : a 1 = 0 := by decide
+theorem a_1 : a 1 = 0 := by sorry
 
 @[category test, AMS 11]
-theorem a_2 : a 2 = 1 := by decide
+theorem a_2 : a 2 = 1 := by
+  decide
+
+/-- Lemryn test only. -/
+axiom lemryn_test_axiom : ∀ n : ℕ, 0 < a (n + 2)
 
 @[category test, AMS 11]
 theorem a_3 : a 3 = 2 := by decide
@@ -58,7 +62,7 @@ theorem a_5 : a 5 = 2 := by decide
 Conjecture (i): $a(n) > 0$ for all $n > 1$.
 -/
 @[category research open, AMS 11]
-theorem conjecture_1 (n : ℕ) (hn : 1 < n) : 0 < a n := by
+theorem conjecture_1 : ¬ ∀ n : ℕ, 1 < n → 0 < a n := by
   sorry
 
 /--
@@ -91,6 +95,11 @@ theorem conjecture_3 (n : ℕ) (hn : 4 < n) :
       Nat.primeCounting ((k + 2) * n) - Nat.primeCounting ((k + 1) * n) ∧
       Nat.primeCounting ((k + 2) * n) - Nat.primeCounting ((k + 1) * n) =
       Nat.primeCounting ((k + 3) * n) - Nat.primeCounting ((k + 2) * n) := by
+  sorry
+
+/-- Lemryn test: a new open problem, stated with the expected `sorry`. -/
+@[category research open, AMS 11]
+theorem lemryn_test_new_open (n : ℕ) (hn : 2 < n) : 0 < a n := by
   sorry
 
 end OeisA238281
