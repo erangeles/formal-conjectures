@@ -97,4 +97,9 @@ theorem conjecture_3 (n : ℕ) (hn : 4 < n) :
       Nat.primeCounting ((k + 3) * n) - Nat.primeCounting ((k + 2) * n) := by
   sorry
 
+/-- Lemryn test: a new open problem, stated with the expected `sorry`. -/
+@[category research open, AMS 11]
+theorem lemryn_test_new_open (n : ℕ) (hn : 2 < n) : 0 < a n := by
+  sorry
+
 end OeisA238281
