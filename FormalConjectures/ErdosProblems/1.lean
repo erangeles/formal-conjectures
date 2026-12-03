@@ -59,7 +59,7 @@ theorem erdos_1 : ¬ ∃ C > (0 : ℝ), ∀ (N : ℕ) (A : Finset ℕ) (_ : IsSu
 The trivial lower bound is $N \gg 2^n / n$.
 -/
 @[category textbook, AMS 5 11]
-theorem erdos_1.variants.weaker : ∃ C > (0 : ℝ), ∀ (N : ℕ) (A : Finset ℕ)
+theorem erdos_1.variants.weaker : ∃ C ≥ (0 : ℝ), ∀ (N : ℕ) (A : Finset ℕ)
     (_ : IsSumDistinctSet A N), N ≠ 0 → C * 2 ^ A.card / A.card < N := by
   refine ⟨1/3, by norm_num, fun N A ⟨hA1, hA2⟩ hN => ?_⟩
   have key : 2 ^ A.card ≤ A.card * N + 1 := by
