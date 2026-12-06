@@ -36,7 +36,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: erangeles/lemryn-action@fccb073121b430c4a6128c304fb53b50abf55290 # v0.6.2
+      - uses: erangeles/lemryn-action@3e4bc21c5b57140acc43589c89438568b20897e6 # v0.6.10
         with:
           mode: open-pull-requests
           # Formal Conjectures states problems with `sorry` (CONTRIBUTING.md): a new
